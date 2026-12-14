@@ -10,12 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Default fallback values if offline, rate-limited, or pre-release
   const DEFAULT_RELEASE = {
-    version: '1.0.8',
-    tag: 'v1.0.8',
-    title: 'Vortex Download Manager v1.0.8',
+    version: '1.0.9',
+    tag: 'v1.0.9',
+    title: 'Vortex Download Manager v1.0.9',
     publishedAt: 'December 2026',
-    downloadUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.8/VortexDownloader_v1.0.8_Setup.exe',
-    fileName: 'VortexDownloader_v1.0.8_Setup.exe',
+    downloadUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe',
+    fileName: 'VortexDownloader_v1.0.9_Setup.exe',
     fileSize: '~160.4 MB',
     releaseUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/latest',
     body: 'Engine correctness & throughput optimizations, 30-Day Free Trial, and flexible 1-Month (₹299), 3-Month (₹599), & Lifetime (₹1,299) licensing.'
