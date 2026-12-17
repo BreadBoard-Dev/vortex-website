@@ -1,220 +1,164 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // ==========================================================================
-  // AUTOMATIC GITHUB RELEASE DETECTOR
-  // Automatically keeps version, download links, file sizes, and notes up-to-date
-  // ==========================================================================
-  const REPOS = [
-    'BreadBoard-Dev/vortex-releases',
-    'BreadBoard-Dev/vortex-dm'
-  ];
-
-  // Default fallback values if offline, rate-limited, or pre-release
-  const DEFAULT_RELEASE = {
+  const FALLBACK_RELEASE = {
     version: '1.0.9',
     tag: 'v1.0.9',
-    title: 'Vortex Download Manager v1.0.9',
-    publishedAt: 'December 2026',
+    publishedAt: 'Dec 14, 2026',
     downloadUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe',
     fileName: 'VortexDownloader_v1.0.9_Setup.exe',
-    fileSize: '~160.4 MB',
-    releaseUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/latest',
-    body: 'Engine correctness & throughput optimizations, 30-Day Free Trial, and flexible 1-Month (₹299), 3-Month (₹599), & Lifetime (₹1,299) licensing.'
+    fileSizeMb: '160.4 MB',
+    releaseUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/latest'
   };
 
-  async function fetchLatestRelease() {
-    let releaseData = null;
+  async function syncLatestRelease() {
+    let rel = FALLBACK_RELEASE;
+    try {
+      const resp = await fetch('https://api.github.com/repos/BreadBoard-Dev/vortex-releases/releases/latest', {
+        headers: { Accept: 'application/vnd.github.v3+json' }
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.tag_name) {
+          const rawTag = data.tag_name;
+          const version = rawTag.startsWith('v') ? rawTag.slice(1) : rawTag;
+          const exe = Array.isArray(data.assets)
+            ? data.assets.find((a) => a.name.toLowerCase().endsWith('.exe'))
+            : null;
+          const publishedAt = data.published_at
+            ? new Date(data.published_at).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+              })
+            : FALLBACK_RELEASE.publishedAt;
 
-    for (const repo of REPOS) {
-      try {
-        const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-          headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          if (data && data.tag_name) {
-            const rawTag = data.tag_name;
-            const cleanVersion = rawTag.startsWith('v') ? rawTag.substring(1) : rawTag;
-            
-            // Find Windows installer asset (.exe)
-            let installerAsset = null;
-            if (Array.isArray(data.assets) && data.assets.length > 0) {
-              installerAsset = data.assets.find(a => a.name.toLowerCase().endsWith('.exe'));
-            }
-
-            const downloadUrl = installerAsset 
-              ? installerAsset.browser_download_url 
-              : `https://github.com/${repo}/releases/download/${rawTag}/VortexDownloader_${rawTag}_Setup.exe`;
-
-            const fileName = installerAsset ? installerAsset.name : `VortexDownloader_${rawTag}_Setup.exe`;
-            const fileSize = installerAsset ? (installerAsset.size / (1024 * 1024)).toFixed(1) + ' MB' : '~140 MB';
-
-            let formattedDate = DEFAULT_RELEASE.publishedAt;
-            if (data.published_at) {
-              const d = new Date(data.published_at);
-              formattedDate = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-            }
-
-            releaseData = {
-              version: cleanVersion,
-              tag: rawTag.startsWith('v') ? rawTag : `v${rawTag}`,
-              title: data.name || `Vortex Download Manager v${cleanVersion}`,
-              publishedAt: formattedDate,
-              downloadUrl: downloadUrl,
-              fileName: fileName,
-              fileSize: fileSize,
-              releaseUrl: data.html_url || `https://github.com/${repo}/releases/latest`,
-              body: data.body || DEFAULT_RELEASE.body
-            };
-            break;
-          }
+          rel = {
+            version,
+            tag: rawTag.startsWith('v') ? rawTag : `v${rawTag}`,
+            publishedAt,
+            downloadUrl: exe ? exe.browser_download_url : FALLBACK_RELEASE.downloadUrl,
+            fileName: exe ? exe.name : FALLBACK_RELEASE.fileName,
+            fileSizeMb: exe ? `${(exe.size / (1024 * 1024)).toFixed(1)} MB` : FALLBACK_RELEASE.fileSizeMb,
+            releaseUrl: data.html_url || FALLBACK_RELEASE.releaseUrl
+          };
         }
-      } catch (err) {
-        console.warn(`Could not fetch releases from ${repo}:`, err);
       }
+    } catch (_) {
+      // Keep verified v1.0.9 fallback values silently when offline or rate-limited
     }
 
-    applyReleaseToPage(releaseData || DEFAULT_RELEASE);
-  }
-
-  function applyReleaseToPage(rel) {
-    // 1. Version labels (e.g. "v1.0.6")
-    document.querySelectorAll('[data-release-version]').forEach(el => {
+    document.querySelectorAll('[data-release-version]').forEach((el) => {
       el.textContent = rel.tag;
     });
-
-    // 2. Numeric version only (e.g. "1.0.2")
-    document.querySelectorAll('[data-release-num]').forEach(el => {
-      el.textContent = rel.version;
-    });
-
-    // 3. Download link URLs
-    document.querySelectorAll('[data-release-download]').forEach(el => {
+    document.querySelectorAll('[data-release-download]').forEach((el) => {
       el.setAttribute('href', rel.downloadUrl);
     });
-
-    // 4. Installer File Name
-    document.querySelectorAll('[data-release-filename]').forEach(el => {
-      el.textContent = `🪟 ${rel.fileName}`;
+    document.querySelectorAll('[data-release-filename]').forEach((el) => {
+      el.textContent = rel.fileName;
     });
-
-    // 5. File Size
-    document.querySelectorAll('[data-release-size]').forEach(el => {
-      el.textContent = `Windows Inno Setup Installer • ${rel.fileSize}`;
+    document.querySelectorAll('[data-release-size]').forEach((el) => {
+      el.textContent = `Windows 10 / 11 (64-bit) · Inno Setup · ${rel.fileSizeMb}`;
     });
-
-    // 6. Release Date
-    document.querySelectorAll('[data-release-date]').forEach(el => {
+    document.querySelectorAll('[data-release-size-short]').forEach((el) => {
+      el.textContent = `${rel.fileSizeMb} Setup (.exe)`;
+    });
+    document.querySelectorAll('[data-release-date]').forEach((el) => {
       el.textContent = rel.publishedAt;
     });
-
-    // 7. Full Release page URL
-    document.querySelectorAll('[data-release-url]').forEach(el => {
+    document.querySelectorAll('[data-release-url]').forEach((el) => {
       el.setAttribute('href', rel.releaseUrl);
     });
-
-    // 8. Dynamic Release Banner if notes are present
-    const notesContainer = document.getElementById('latestReleaseNotes');
-    if (notesContainer && rel.body) {
-      notesContainer.innerHTML = `
-        <div class="release-auto-badge">
-          <span class="live-dot"></span> Live from GitHub: <strong>${rel.tag}</strong> (${rel.publishedAt})
-        </div>
-      `;
-    }
+    document.querySelectorAll('.release-checksum-row').forEach((el) => {
+      el.hidden = rel.version !== FALLBACK_RELEASE.version;
+    });
   }
 
-  // Trigger automatic check
-  fetchLatestRelease();
+  syncLatestRelease();
 
-  // ==========================================================================
-  // GALLERY DATA (12 PURE APPLICATION UI SNAPSHOTS)
-  // All internal developer tools & retail cover tiles removed
-  // ==========================================================================
+  // Mobile Menu
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Hero Frame View Switcher (Queue vs Telemetry)
+  const heroImg = document.getElementById('heroPreviewImg');
+  const heroLabel = document.getElementById('heroFrameLabel');
+  document.querySelectorAll('.frame-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.frame-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      if (heroImg) heroImg.src = tab.dataset.heroImg;
+      if (heroLabel) heroLabel.textContent = tab.dataset.heroTitle;
+    });
+  });
+
+  // Curated v1.0.9 Desktop UI Screenshots (8 accurate screens)
   const galleryItems = [
     {
       src: 'snapshots/01_vortex_main_dashboard.png',
-      title: 'Main Download Dashboard',
-      category: 'dashboard',
-      badge: 'Core UI',
-      desc: 'Real-time task queue with dynamic transfer speeds, file category classification, and individual task controls.'
+      title: 'Main Download Queue',
+      category: 'engine',
+      label: 'Queue UI',
+      desc: 'Main desktop library showing parallel transfer speeds, category filters, Turbo toggle, and active queue actions.'
     },
     {
       src: 'snapshots/02_vortex_segment_visualizer_telemetry.png',
-      title: 'Dynamic Segment Visualizer',
-      category: 'dashboard',
-      badge: 'Telemetry',
-      desc: 'Real-time telemetry showing parallel socket streams, byte boundaries, and dynamic chunk work-stealing splits.'
+      title: 'Parallel Socket Telemetry',
+      category: 'engine',
+      label: 'Telemetry',
+      desc: 'Real-time per-socket telemetry displaying up to 32 parallel byte streams and live work-stealing chunks.'
     },
     {
       src: 'snapshots/03_vortex_add_download_dialog.png',
-      title: 'Add Download Dialog',
-      category: 'dashboard',
-      badge: 'Task Creation',
-      desc: 'Custom download task setup supporting 1 to 32 parallel sockets, session cookies, referer headers, and destination paths.'
+      title: 'New Download Setup',
+      category: 'engine',
+      label: 'Task Setup',
+      desc: 'Configure custom destination paths, socket count (1–32), referer headers, cookies, and checksums.'
     },
     {
       src: 'snapshots/04_vortex_browser_integration_manager.png',
       title: 'Browser Integration Hub',
-      category: 'settings',
-      badge: 'Extensions',
-      desc: 'One-click native messaging bridge setup and health monitor for Chrome, Edge, Brave, and Firefox.'
+      category: 'integration',
+      label: 'Native Host',
+      desc: 'One-click Enterprise Policy and Native Messaging setup for Chrome, Microsoft Edge, Brave, and Firefox.'
     },
     {
       src: 'snapshots/05_vortex_settings_engine_limits.png',
-      title: 'Engine & Bandwidth Limits',
-      category: 'settings',
-      badge: 'Performance',
-      desc: 'Fine-tune token-bucket rate limits, socket buffers, disk pre-allocation, and maximum concurrent connections.'
+      title: 'Engine & Buffer Settings',
+      category: 'integration',
+      label: 'Performance',
+      desc: 'Configure default VDM category folders, concurrent task limits, speed caps, and TCP/disk buffer settings.'
     },
     {
       src: 'snapshots/06_vortex_settings_browser_tab.png',
-      title: 'Browser Extension Settings',
-      category: 'settings',
-      badge: 'Integration',
-      desc: 'Configure automated browser download interception, media stream sniffer badges, and domain exclude lists.'
-    },
-    {
-      src: 'snapshots/07_vortex_settings_license_giveaway.png',
-      title: '1-Year Giveaway Status',
-      category: 'license',
-      badge: 'Giveaway',
-      desc: 'Promotional giveaway license view displaying active validity status, countdown of remaining days, and anti-rollback verification.'
-    },
-    {
-      src: 'snapshots/08_vortex_settings_updates_about.png',
-      title: 'Updates & About Engine',
-      category: 'settings',
-      badge: 'System Info',
-      desc: 'System info, version status, official developer contact, and direct update channel controls.'
-    },
-    {
-      src: 'snapshots/09_vortex_license_modal_giveaway.png',
-      title: 'Giveaway Key Activation',
-      category: 'license',
-      badge: 'Promotion',
-      desc: 'In-app activation screen for Giveaway of the Day promotional 1-Year license keys.'
+      title: 'Browser & Media Sniffer Rules',
+      category: 'integration',
+      label: 'Extensions',
+      desc: 'Manage automated download interception, HTML5 video sniffer overlays, and site exclusion rules.'
     },
     {
       src: 'snapshots/10_vortex_license_modal_lifetime.png',
-      title: 'Perpetual Lifetime Activation',
-      category: 'license',
-      badge: 'Lifetime',
-      desc: 'Flexible licensing dialog supporting 30-Day Free Trial, 1-Month (₹299), 3-Month (₹599), and Lifetime (₹1,299 INR) plans.'
-    },
-    {
-      src: 'snapshots/11_vortex_update_checker_uptodate.png',
-      title: 'In-App Update Checker',
-      category: 'tools',
-      badge: 'Updates',
-      desc: 'Instant release checking against official feeds, verifying the current build is up-to-date.'
+      title: 'Digital License Activation',
+      category: 'licensing',
+      label: 'Licensing',
+      desc: 'In-app license view supporting 30-Day Free Trial, 1-Month (₹299), 3-Month (₹599), and Lifetime (₹1,299) keys.'
     },
     {
       src: 'snapshots/12_vortex_checksum_integrity_verifier.png',
-      title: 'Checksum Integrity Verifier',
-      category: 'tools',
-      badge: 'Security',
-      desc: 'Built-in cryptographic hash calculator supporting SHA-256, SHA-1, and MD5 file integrity verification.'
+      title: 'Checksum Verifier',
+      category: 'licensing',
+      label: 'Verification',
+      desc: 'Verify downloaded files offline against official SHA-256, SHA-1, and MD5 checksums.'
     }
   ];
 
@@ -224,21 +168,20 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderGallery(filter = 'all') {
     if (!galleryGrid) return;
     galleryGrid.innerHTML = '';
-    const filtered = filter === 'all' 
-      ? galleryItems 
-      : galleryItems.filter(item => item.category === filter);
+    const list = filter === 'all'
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === filter);
 
-    filtered.forEach((item) => {
+    list.forEach((item) => {
       const card = document.createElement('div');
-      card.className = 'gallery-item';
+      card.className = 'gallery-card';
       card.innerHTML = `
-        <div class="gallery-thumb-wrap">
-          <img class="gallery-thumb" src="${item.src}" alt="${item.title}" loading="lazy">
-          <span class="gallery-overlay-badge">${item.badge}</span>
+        <div class="gallery-thumb">
+          <img src="${item.src}" alt="${item.title}" loading="lazy">
         </div>
-        <div class="gallery-info">
-          <span class="gallery-category">${item.category}</span>
-          <h4 class="gallery-title">${item.title}</h4>
+        <div class="gallery-meta">
+          <span class="gallery-cat">${item.label}</span>
+          <div class="gallery-title">${item.title}</div>
         </div>
       `;
       card.addEventListener('click', () => openLightbox(galleryItems.indexOf(item)));
@@ -246,133 +189,91 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  filterBtns.forEach(btn => {
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       renderGallery(btn.dataset.filter);
     });
   });
 
-  // Lightbox Implementation
-  const lightboxModal = document.getElementById('lightboxModal');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const lightboxPrev = document.getElementById('lightboxPrev');
-  const lightboxNext = document.getElementById('lightboxNext');
-  let currentIndex = 0;
+  renderGallery('all');
 
-  function openLightbox(index) {
-    currentIndex = index;
-    updateLightbox();
-    if (lightboxModal) {
-      lightboxModal.classList.add('active');
+  // Lightbox
+  const lb = document.getElementById('lightboxModal');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
+  let activeIdx = 0;
+
+  function renderLightbox() {
+    const item = galleryItems[activeIdx];
+    if (!item || !lbImg || !lbCap) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbCap.innerHTML = `<strong>${item.title}</strong> &mdash; ${item.desc}`;
+  }
+
+  function openLightbox(idx) {
+    activeIdx = idx;
+    renderLightbox();
+    if (lb) {
+      lb.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
   }
 
   function closeLightbox() {
-    if (lightboxModal) {
-      lightboxModal.classList.remove('active');
+    if (lb) {
+      lb.classList.remove('active');
       document.body.style.overflow = '';
     }
   }
 
-  function updateLightbox() {
-    const item = galleryItems[currentIndex];
-    if (lightboxImg && item) {
-      lightboxImg.src = item.src;
-      lightboxCaption.innerHTML = `<strong>${item.title}</strong> — ${item.desc}`;
-    }
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightboxModal) {
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) closeLightbox();
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lb) {
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
     });
   }
-
-  if (lightboxPrev) {
-    lightboxPrev.addEventListener('click', (e) => {
+  if (lbPrev) {
+    lbPrev.addEventListener('click', (e) => {
       e.stopPropagation();
-      currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-      updateLightbox();
+      activeIdx = (activeIdx - 1 + galleryItems.length) % galleryItems.length;
+      renderLightbox();
     });
   }
-
-  if (lightboxNext) {
-    lightboxNext.addEventListener('click', (e) => {
+  if (lbNext) {
+    lbNext.addEventListener('click', (e) => {
       e.stopPropagation();
-      currentIndex = (currentIndex + 1) % galleryItems.length;
-      updateLightbox();
+      activeIdx = (activeIdx + 1) % galleryItems.length;
+      renderLightbox();
     });
   }
-
   document.addEventListener('keydown', (e) => {
-    if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
+    if (!lb || !lb.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') {
-      currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-      updateLightbox();
-    }
-    if (e.key === 'ArrowRight') {
-      currentIndex = (currentIndex + 1) % galleryItems.length;
-      updateLightbox();
-    }
+    if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
+    if (e.key === 'ArrowRight' && lbNext) lbNext.click();
   });
-
-  renderGallery('all');
 
   // FAQ Accordion
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    if (question) {
-      question.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        faqItems.forEach(i => i.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const btn = item.querySelector('.faq-q');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach((other) => {
+        other.classList.remove('open');
+        const q = other.querySelector('.faq-q');
+        if (q) q.setAttribute('aria-expanded', 'false');
       });
-    }
-  });
-
-  // Mobile navigation toggle
-  const mobileToggle = document.getElementById('mobileToggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener('click', () => {
-      if (navLinks.style.display === 'flex') {
-        navLinks.style.display = 'none';
-      } else {
-        navLinks.style.display = 'flex';
-        navLinks.style.flexDirection = 'column';
-        navLinks.style.position = 'absolute';
-        navLinks.style.top = '72px';
-        navLinks.style.left = '0';
-        navLinks.style.width = '100%';
-        navLinks.style.background = 'rgba(10, 14, 23, 0.98)';
-        navLinks.style.padding = '20px';
-        navLinks.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
-  }
-
-  // ==========================================================================
-  // CLIENT-SIDE INSPECT & DEVTOOLS HARDENING
-  // Deters casual inspection, viewing page source, and shortcut tampering
-  // ==========================================================================
-  document.addEventListener('contextmenu', (e) => e.preventDefault());
-  document.addEventListener('keydown', (e) => {
-    // Disable F12, Ctrl+Shift+I (Inspect), Ctrl+Shift+J (Console), Ctrl+Shift+C, Ctrl+U (Source)
-    if (
-      e.key === 'F12' ||
-      (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) ||
-      (e.ctrlKey && ['u', 'U', 's', 'S'].includes(e.key))
-    ) {
-      e.preventDefault();
-      return false;
-    }
   });
 });

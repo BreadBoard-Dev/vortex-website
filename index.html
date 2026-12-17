@@ -3,536 +3,558 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vortex Download Manager (VDM) — Maximum Speed Download Accelerator</title>
-  <meta name="description" content="Vortex Download Manager (VDM) delivers turbocharged multi-connection segmented downloads, dynamic socket work-stealing, crash recovery, and browser integration.">
+  <title>Vortex Download Manager — Segmented Download Accelerator for Windows</title>
+  <meta name="description" content="Vortex Download Manager v1.0.9 delivers up to 32 parallel HTTP Range connections, dynamic socket work-stealing, crash-safe disk assembly, and native browser integration for Windows 10 and 11.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://vortexdm.shop/">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1016'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Cpath d='M17.5 8.5L11 17h5l-1.5 6.5L21 15h-5l1.5-6.5z' fill='%2322d3ee'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=1.0.9">
-  <link rel="icon" type="image/jpeg" href="snapshots/vortex_product_box.jpg">
 </head>
 <body>
 
-  <!-- Navigation -->
   <header class="site-header">
-    <div class="container nav-container">
-      <a href="#hero" class="brand-logo">
-        <div class="logo-icon">⚡</div>
-        <span class="brand-text">Vortex DM</span>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="13 7 8.5 13 12 13 11 17 15.5 11 12 11 13 7" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-name">vortex</span>
+        <span class="nav-version" data-release-version>v1.0.9</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#features" class="nav-link">Features</a></li>
-        <li><a href="#gallery" class="nav-link">Snapshots</a></li>
-        <li><a href="#pricing" class="nav-link">Pricing & Licenses</a></li>
-        <li><a href="#download" class="nav-link">Downloads</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
-      </ul>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary">
+        <a href="#features" class="nav-link">Architecture</a>
+        <a href="#interface" class="nav-link">Interface</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#download" class="nav-link">Download</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
 
       <div class="nav-actions">
-        <a href="#pricing" class="btn btn-secondary btn-sm">Buy License (From ₹299)</a>
+        <a href="#pricing" class="btn btn-ghost btn-sm">Plans from ₹299</a>
         <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe" class="btn btn-primary btn-sm" data-release-download>
           Download <span data-release-version>v1.0.9</span>
         </a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">☰</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <span class="badge badge-cyan"><span data-release-version>v1.0.9</span> Released • Windows 10 & 11 </span>
-          <span id="latestReleaseNotes"></span>
-        </div>
-        <h1 class="hero-headline">
-          Faster. Smarter. Simpler.<br>
-          <span class="text-gradient">Turbocharged Downloads</span><br>
-          for a Better Internet
-        </h1>
-        <p class="hero-lead">
-          Engineered for raw throughput saturation. Features dynamic socket work-stealing, disk pre-allocation, Manifest V3 browser integration, and instant crash recovery—with zero bloated external dependencies.
-        </p>
-
-        <div class="hero-actions">
-          <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe" class="btn btn-primary" data-release-download>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download <span data-release-version>v1.0.9</span> Free Trial
-          </a>
-          <a href="#pricing" class="btn btn-secondary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            View Plans (From ₹299 INR)
-          </a>
-        </div>
-
-        <div class="hero-meta">
-          <span class="hero-meta-item">✓ Windows 10 & 11 (64-bit)</span>
-          <span class="hero-meta-item">✓ 30-Day Unrestricted Evaluation</span>
-          <span class="hero-meta-item">✓ Chrome, Edge, Firefox, Brave</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="product-box-wrapper">
-          <img src="snapshots/vortex_product_box.jpg" alt="Vortex Download Manager 3D Retail Box Mockup" class="product-box-img">
-          
-          <div class="floating-pill floating-pill-1">
-            <span style="color: #38bdf8; font-size: 1.1rem;">⚡</span>
-            <span>Up to 32x Parallel Sockets</span>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="release-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Latest release: <strong data-release-version>v1.0.9</strong></span>
+            <span class="sep">&middot;</span>
+            <span data-release-date>Dec 14, 2026</span>
+            <span class="sep">&middot;</span>
+            <span>Windows 10 &amp; 11 (64-bit)</span>
           </div>
 
-          <div class="floating-pill floating-pill-2">
-            <span style="color: #10b981; font-size: 1.1rem;">🛡️</span>
-            <span>Byte-Accurate Crash Recovery</span>
+          <h1 class="hero-title">
+            A fast, deterministic download manager built for Windows.
+          </h1>
+
+          <p class="hero-desc">
+            Vortex saturates your connection using up to 32 parallel HTTP Range streams with dynamic chunk work-stealing, crash-safe file pre-allocation, and native browser capture—packaged in a clean standalone installer with zero adware or external dependencies.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe" class="btn btn-primary" data-release-download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download 30-Day Free Trial
+            </a>
+            <a href="#pricing" class="btn btn-outline">
+              Buy Digital License &mdash; From ₹299
+            </a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Metrics / Stats Bar -->
-  <section class="stats-bar">
-    <div class="container stats-grid">
-      <div class="stat-card">
-        <div class="stat-value">32x</div>
-        <div class="stat-label">Parallel HTTP/HTTPS Range Streams</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">100%</div>
-        <div class="stat-label">Byte-Accurate Resumption & Assembly</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">Zero</div>
-        <div class="stat-label">Mandatory Third-Party Dependencies</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">From ₹299</div>
-        <div class="stat-label">30-Day Trial • 1M ₹299 • 3M ₹599 • Lifetime ₹1,299</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features Section -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="badge badge-cyan section-tag">Engine Highlights</span>
-        <h2 class="section-title">Built From the Ground Up for Speed & Control</h2>
-        <p class="section-subtitle">
-          Unlike ordinary downloaders that stall on slow connections, Vortex employs intelligent dynamic work-stealing to ensure your bandwidth is continuously saturated.
-        </p>
-      </div>
-
-      <div class="features-grid">
-        <!-- Feature 1 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">⚡</div>
-          <h3 class="feature-title">Dynamic Socket Work-Stealing</h3>
-          <p class="feature-desc">
-            When one socket finishes its chunk earlier than others, the engine automatically splits the largest remaining active segment in real time to keep all streams fully active.
-          </p>
-          <span class="feature-pill">HTTP Range bytes=start-end</span>
-        </div>
-
-        <!-- Feature 2 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">💾</div>
-          <h3 class="feature-title">Disk Pre-Allocation & Crash Recovery</h3>
-          <p class="feature-desc">
-            Pre-allocates sparse target files to avoid disk fragmentation and out-of-space crashes. Journaled metadata (<code style="color: #38bdf8;">.vdm.meta</code>) ensures instant crash resumption.
-          </p>
-          <span class="feature-pill">Atomic 2MB Buffered Assembly</span>
-        </div>
-
-        <!-- Feature 3 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">🌐</div>
-          <h3 class="feature-title">Universal Browser Integration</h3>
-          <p class="feature-desc">
-            Seamlessly captures browser downloads with Manifest V3 extensions for Google Chrome, Microsoft Edge, Brave, and Mozilla Firefox via Native Messaging.
-          </p>
-          <span class="feature-pill">Manifest V3 + Native Messaging</span>
-        </div>
-
-        <!-- Feature 4 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">🎬</div>
-          <h3 class="feature-title">Smart Video & Media Sniffer</h3>
-          <p class="feature-desc">
-            Detects video and audio streams embedded in HTML5 web players. Features a one-click overlay sniffer button to download M3U8 HLS, DASH, and direct video links.
-          </p>
-          <span class="feature-pill">HLS M3U8 • MPD DASH • MP4</span>
-        </div>
-
-        <!-- Feature 5 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">📊</div>
-          <h3 class="feature-title">Live Segment Visualizer</h3>
-          <p class="feature-desc">
-            Watch your file download in real time. The interactive visualizer displays each individual connection socket, chunk boundaries, and work-stealing splits.
-          </p>
-          <span class="feature-pill">Real-Time Telemetry</span>
-        </div>
-
-        <!-- Feature 6 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">🎛️</div>
-          <h3 class="feature-title">Token Bucket Bandwidth Limiter</h3>
-          <p class="feature-desc">
-            Fine-tune download speeds with a token-bucket rate limiter. Apply global bandwidth caps or throttle individual priority tasks without dropping sockets.
-          </p>
-          <span class="feature-pill">Smooth Rate Shaping</span>
-        </div>
-
-        <!-- Feature 7 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">🔒</div>
-          <h3 class="feature-title">Checksum Integrity Verifier</h3>
-          <p class="feature-desc">
-            Built-in cryptographic hash verification. Validate downloaded files against SHA-256, SHA-1, and MD5 hashes instantly from the tools menu.
-          </p>
-          <span class="feature-pill">SHA-256 • MD5 • SHA-1</span>
-        </div>
-
-        <!-- Feature 8 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">📱</div>
-          <h3 class="feature-title">Native Android Companion</h3>
-          <p class="feature-desc">
-            A native mobile companion built with Kotlin and Jetpack Compose featuring persistent Foreground Services, chunk work-stealing, and Android Share Sheet interception.
-          </p>
-          <span class="feature-pill">Kotlin • Jetpack Compose</span>
-        </div>
-
-        <!-- Feature 9 -->
-        <div class="feature-card">
-          <div class="feature-icon-wrap">🔄</div>
-          <h3 class="feature-title">In-App Update Engine</h3>
-          <p class="feature-desc">
-            Check for new releases with one click from within the desktop app (<code style="color: #38bdf8;">Help → Check for Updates</code>) without needing to visit third-party download sites.
-          </p>
-          <span class="feature-pill"><span data-release-version>v1.0.9</span> Ready</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Snapshots Showcase / Gallery -->
-  <section class="section" id="gallery" style="background: rgba(15, 23, 42, 0.3);">
-    <div class="container">
-      <div class="section-header">
-        <span class="badge badge-pink section-tag">Visual Tour</span>
-        <h2 class="section-title">Application Snapshots & Interface</h2>
-        <p class="section-subtitle">
-          Explore the clean dark-mode desktop interface, live telemetry, browser integration hub, and customer license activation screens. Click any snapshot to expand in high resolution.
-        </p>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="gallery-filters">
-        <button class="filter-btn active" data-filter="all">All Snapshots (12)</button>
-        <button class="filter-btn" data-filter="dashboard">Dashboard & Visualizer</button>
-        <button class="filter-btn" data-filter="settings">Settings & Integration</button>
-        <button class="filter-btn" data-filter="license">Licensing</button>
-      </div>
-
-      <!-- Gallery Grid -->
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Rendered dynamically by script.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing & Licenses Section -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-header">
-        <span class="badge badge-green section-tag">Transparent Pricing</span>
-        <h2 class="section-title">Flexible Plans for Every User</h2>
-        <p class="section-subtitle">
-          Start with a full 30-day free trial, or choose 1 Month (₹299 INR), 3 Months (₹599 INR), or a Lifetime License (₹1,299 INR).
-        </p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- 30-Day Free Trial -->
-        <div class="pricing-card">
-          <h3 class="pricing-plan">30-Day Free Trial</h3>
-          <p class="pricing-sub">Full access to test all high-speed segmented features.</p>
-          <div class="pricing-price-wrap">
-            <span class="pricing-amount">₹0</span>
-            <span class="pricing-period">/ 30 Days</span>
-          </div>
-          <ul class="pricing-features">
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 32 Parallel Sockets</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dynamic Chunk Work-Stealing</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Chrome, Edge &amp; Firefox Extensions</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Zero Ads or Data Harvesting</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Live Segment Visualizer</li>
-          </ul>
-          <a href="#download" class="btn btn-secondary">Download Free Trial</a>
-        </div>
-
-        <!-- 1-Month Pro -->
-        <div class="pricing-card">
-          <h3 class="pricing-plan">1-Month Pro</h3>
-          <p class="pricing-sub">Flexible 30-day access with instant key delivery.</p>
-          <div class="pricing-price-wrap">
-            <span class="pricing-amount">₹299</span>
-            <span class="pricing-period">INR / 1 Month</span>
-          </div>
-          <ul class="pricing-features">
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 30 Days Full Pro Access</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Max 32 Parallel Connections</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Digital Key Delivery</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Offline License Activation</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Standard Email Support</li>
-          </ul>
-          <a href="https://rzp.io/rzp/VDMPP" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            Buy 1 Month (₹299)
-          </a>
-        </div>
-
-        <!-- 3-Month Pro -->
-        <div class="pricing-card">
-          <h3 class="pricing-plan">3-Month Pro</h3>
-          <p class="pricing-sub">Save ₹298 compared to monthly renewals.</p>
-          <div class="pricing-price-wrap">
-            <span class="pricing-amount">₹599</span>
-            <span class="pricing-period">INR / 3 Months</span>
-          </div>
-          <ul class="pricing-features">
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 90 Days Full Pro Access</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Max 32 Parallel Connections</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Updates During Term</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Digital Key Delivery</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority Email Support</li>
-          </ul>
-          <a href="https://rzp.io/rzp/bCBddWkG" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            Buy 3 Months (₹599)
-          </a>
-        </div>
-
-        <!-- Lifetime License (Featured) -->
-        <div class="pricing-card featured">
-          <h3 class="pricing-plan">Lifetime License</h3>
-          <p class="pricing-sub">One-time payment. Never pay again. Unlimited updates.</p>
-          <div class="pricing-price-wrap">
-            <span class="pricing-amount">₹1,299</span>
-            <span class="pricing-period">INR (One-Time)</span>
-          </div>
-          <ul class="pricing-features">
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Lifetime Unlimited Usage</strong></li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Minor &amp; Major Updates</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Max 32 Parallel Connections</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Digital Key Delivery</li>
-            <li class="pricing-feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority Email Support Channel</li>
-          </ul>
-          <a href="https://rzp.io/rzp/jl8ozl5" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Buy Lifetime (₹1,299)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download & Installation Section -->
-  <section class="section" id="download" style="background: rgba(15, 23, 42, 0.4);">
-    <div class="container">
-      <div class="download-box">
-        <div class="download-info">
-          <span class="badge badge-cyan" style="margin-bottom: 12px;">Official Release</span>
-          <h3>Get Vortex <span data-release-version>v1.0.9</span> Today</h3>
-          <p>
-            Download the official Windows installer or browser extensions. Clean, standalone, and ready to accelerate your downloads immediately after installation.
-          </p>
-          <div style="font-size: 0.88rem; color: var(--text-faint);">
-            <p><strong>System Requirements:</strong> Windows 10 / Windows 11 (64-bit)</p>
-            <p><strong>Auto-Updated Release:</strong> <span data-release-date>December 2026</span></p>
-          </div>
-        </div>
-
-        <div class="download-file-list">
-          <!-- Windows Installer (Automatically updated by GitHub API) -->
-          <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe" class="download-file-item" target="_blank" rel="noopener noreferrer" data-release-download>
-            <div class="download-file-meta">
-              <span class="file-name" data-release-filename>🪟 VortexDownloader_v1.0.9_Setup.exe</span>
-              <span class="file-detail" data-release-size>Windows Inno Setup Installer • ~160.4 MB</span>
+          <dl class="hero-specs">
+            <div>
+              <dt>Installer</dt>
+              <dd class="mono" data-release-size-short>160.4 MB Setup (.exe)</dd>
             </div>
-            <span class="btn btn-primary btn-sm">Download</span>
-          </a>
-
-          <!-- Microsoft Edge Extension -->
-          <a href="https://microsoftedge.microsoft.com/addons/detail/vortex-download-integrati/kfllnhgglehalfpfkgfdnclaffhalnnp" class="download-file-item" target="_blank" rel="noopener noreferrer">
-            <div class="download-file-meta">
-              <span class="file-name">🌊 Microsoft Edge Add-on</span>
-              <span class="file-detail">Official Store Extension • 1-Click Install</span>
+            <div>
+              <dt>Browsers</dt>
+              <dd>Chrome, Edge, Brave, Firefox</dd>
             </div>
-            <span class="btn btn-secondary btn-sm" style="border-color: #0284c7; color: #38bdf8;">Edge Store</span>
-          </a>
-
-          <!-- Firefox Extension -->
-          <a href="https://addons.mozilla.org/en-US/firefox/addon/vortex-download-integration/" class="download-file-item" target="_blank" rel="noopener noreferrer">
-            <div class="download-file-meta">
-              <span class="file-name">🦊 Firefox Add-on (AMO)</span>
-              <span class="file-detail">Official Mozilla Store Extension • 1-Click Install</span>
+            <div>
+              <dt>Licensing</dt>
+              <dd>30-Day Trial &middot; 1 User / 1 PC</dd>
             </div>
-            <span class="btn btn-secondary btn-sm" style="border-color: #ff7139; color: #ffedd5;">Mozilla Store</span>
-          </a>
+          </dl>
+        </div>
 
-          <!-- Chrome & Brave Extension -->
-          <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/latest" class="download-file-item" target="_blank" rel="noopener noreferrer" data-release-url>
-            <div class="download-file-meta">
-              <span class="file-name">🧩 Chrome & Brave Extension</span>
-              <span class="file-detail">Manifest V3 Package (.crx / .zip)</span>
+        <div class="hero-stage">
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <div class="frame-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-title mono" id="heroFrameLabel">Vortex Download Manager — All Downloads</span>
+              <div class="frame-switch" role="tablist" aria-label="Preview view">
+                <button type="button" class="frame-tab active" data-hero-img="snapshots/01_vortex_main_dashboard.png" data-hero-title="Vortex Download Manager — All Downloads">Queue</button>
+                <button type="button" class="frame-tab" data-hero-img="snapshots/02_vortex_segment_visualizer_telemetry.png" data-hero-title="Parallel Socket Telemetry — 16 Active Streams">Telemetry</button>
+              </div>
             </div>
-            <span class="btn btn-secondary btn-sm">Direct Download</span>
-          </a>
+            <div class="app-frame-body">
+              <img id="heroPreviewImg" src="snapshots/01_vortex_main_dashboard.png" alt="Vortex Download Manager main download queue interface">
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ Section -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header">
-        <span class="badge badge-cyan section-tag">Got Questions?</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">
-          Everything you need to know about Vortex Download Manager, licensing, and browser integration.
+    <!-- Engineering Spec Strip -->
+    <section class="spec-strip" aria-label="Core specifications">
+      <div class="container spec-grid">
+        <div class="spec-cell">
+          <div class="spec-num mono">32x</div>
+          <div class="spec-label">Concurrent HTTP/HTTPS Range sockets per task</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-num mono">512 KB / 2 MB</div>
+          <div class="spec-label">Batched disk buffers &amp; atomic part assembly</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-num mono">If-Range</div>
+          <div class="spec-label">Strict HTTP 206, ETag &amp; Last-Modified verification</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-num mono">1 User / 1 PC</div>
+          <div class="spec-label">Email-linked digital key via licenses@vortexdm.shop</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture / Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Engine &amp; Architecture</p>
+          <h2 class="section-title">Engineered for predictable throughput and clean recovery.</h2>
+          <p class="section-lead">
+            Every component—from TCP window sizing and work-stealing segments to crash journals and browser IPC—is built in-house for stability on real Windows machines.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <h3>Dynamic Socket Work-Stealing</h3>
+            <p>When any worker finishes its byte range early, Vortex splits the largest remaining active segment at its midpoint so straggling connections never stall your transfer.</p>
+            <span class="feature-tag mono">Range: bytes=start-end</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Strict HTTP 206 &amp; Resume Guards</h3>
+            <p>Validates server <code class="inline-code">Content-Range</code> responses, checks <code class="inline-code">ETag</code> and <code class="inline-code">Last-Modified</code> via <code class="inline-code">If-Range</code>, and retries short segments cleanly.</p>
+            <span class="feature-tag mono">Byte-Accurate Assembly</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+              </svg>
+            </div>
+            <h3>Zero-Copy Disk &amp; Crash Journals</h3>
+            <p>Uses NTFS sparse pre-allocation, OS-autotuned socket buffers, and <code class="inline-code">.vdm.meta</code> state journals so interrupted downloads resume reliably across restarts.</p>
+            <span class="feature-tag mono">4 MB TCP Receive Buffer</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3>Native Browser Integration</h3>
+            <p>Manifest V3 extensions for Chrome, Edge, Brave, and Firefox pass downloads, session cookies, and headers directly through the <code class="inline-code">com.vortex.vdm</code> native host.</p>
+            <span class="feature-tag mono">Manifest V3 + Native IPC</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </div>
+            <h3>Media Sniffer &amp; Rate Limiter</h3>
+            <p>Detects HLS <code class="inline-code">M3U8</code>, <code class="inline-code">DASH</code>, and direct HTML5 streams from web players, while a token-bucket limiter caps bandwidth per task or globally.</p>
+            <span class="feature-tag mono">HLS &middot; DASH &middot; Token Bucket</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Checksum &amp; Digital Licensing</h3>
+            <p>Built-in SHA-256, SHA-1, and MD5 file verification alongside email-linked 1-PC digital keys and direct in-app release updates.</p>
+            <span class="feature-tag mono">SHA-256 &middot; 1 PC Binding</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interface Showcase -->
+    <section class="section section-alt" id="interface">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Desktop Interface</p>
+          <h2 class="section-title">Inspect every layer of the application.</h2>
+          <p class="section-lead">
+            Unedited captures from the Windows desktop app. Click any screen to view full resolution.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Interface categories">
+          <button type="button" class="filter-btn active" data-filter="all">All Screens (8)</button>
+          <button type="button" class="filter-btn" data-filter="engine">Queue &amp; Engine</button>
+          <button type="button" class="filter-btn" data-filter="integration">Browser &amp; Settings</button>
+          <button type="button" class="filter-btn" data-filter="licensing">Licensing &amp; Tools</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Licensing</p>
+          <h2 class="section-title">Simple plans. 1 User, 1 PC digital license.</h2>
+          <p class="section-lead">
+            Evaluate every feature free for 30 days. Paid licenses link to your purchase email, bind to your PC on first activation, and work offline afterward.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>Free Trial</h3>
+              <p class="plan-sub">Unrestricted 30-day evaluation.</p>
+              <div class="plan-price">
+                <span class="amount mono">₹0</span>
+                <span class="term">/ 30 days</span>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li>Up to 32 parallel HTTP Range sockets</li>
+              <li>Dynamic chunk work-stealing</li>
+              <li>Chrome, Edge, Brave &amp; Firefox integration</li>
+              <li>Checksum verifier &amp; crash recovery</li>
+              <li>Zero ads, toolbars, or telemetry bloat</li>
+            </ul>
+            <a href="#download" class="btn btn-outline plan-btn">Download Free Trial</a>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>1-Month Pro</h3>
+              <p class="plan-sub">Short-term full access for 1 PC.</p>
+              <div class="plan-price">
+                <span class="amount mono">₹299</span>
+                <span class="term">INR / 30 days</span>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li>30 days full Pro access (1 PC / 1 User)</li>
+              <li>Email-linked digital license verification</li>
+              <li>Instant delivery from licenses@vortexdm.shop</li>
+              <li>Online receipt view at vortexdm.shop/claim</li>
+              <li>Works offline after initial PC activation</li>
+            </ul>
+            <a href="https://rzp.io/rzp/VDMPP" target="_blank" rel="noopener noreferrer" class="btn btn-outline plan-btn">
+              Buy 1 Month (₹299)
+            </a>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>3-Month Pro</h3>
+              <p class="plan-sub">Save ₹298 vs. monthly renewals.</p>
+              <div class="plan-price">
+                <span class="amount mono">₹599</span>
+                <span class="term">INR / 90 days</span>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li>90 days full Pro access (1 PC / 1 User)</li>
+              <li>Email-linked digital license verification</li>
+              <li>All minor updates included during term</li>
+              <li>Same-PC Windows reinstalls preserved</li>
+              <li>Priority email support</li>
+            </ul>
+            <a href="https://rzp.io/rzp/bCBddWkG" target="_blank" rel="noopener noreferrer" class="btn btn-outline plan-btn">
+              Buy 3 Months (₹599)
+            </a>
+          </div>
+
+          <div class="plan-card plan-featured">
+            <div class="plan-badge mono">Best Value</div>
+            <div class="plan-top">
+              <h3>Lifetime Perpetual</h3>
+              <p class="plan-sub">One-time payment. No renewals.</p>
+              <div class="plan-price">
+                <span class="amount mono">₹1,299</span>
+                <span class="term">INR one-time</span>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li><strong>Perpetual Pro license (1 PC / 1 User)</strong></li>
+              <li>All future updates included</li>
+              <li>Email-linked digital key &amp; anti-clone lock</li>
+              <li>Instant key via email &amp; vortexdm.shop/claim</li>
+              <li>Priority developer support</li>
+            </ul>
+            <a href="https://rzp.io/rzp/jl8ozl5" target="_blank" rel="noopener noreferrer" class="btn btn-primary plan-btn">
+              Buy Lifetime (₹1,299)
+            </a>
+          </div>
+        </div>
+
+        <p class="pricing-note">
+          Already purchased? Retrieve your key anytime at <a href="https://vortexdm.shop/claim">vortexdm.shop/claim</a> with your Razorpay Payment ID, or email <a href="mailto:VDM.BREADBOARD@proton.me">VDM.BREADBOARD@proton.me</a> to transfer your license to a new PC.
         </p>
       </div>
+    </section>
 
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How does Vortex dynamic work-stealing make downloads faster?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Standard download managers split a file into static parts at the start. If one connection slows down or finishes early, your bandwidth is underutilized. Vortex continuously monitors active connections; whenever a socket completes its segment, it dynamically calculates the midpoint of the largest unfinished segment and splits it in real time, keeping all 32 connections saturated until the final byte.</p>
+    <!-- Download & Extensions -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="download-layout">
+          <div class="download-primary">
+            <p class="eyebrow">Official Release</p>
+            <h2 class="section-title">Download Vortex <span data-release-version>v1.0.9</span></h2>
+            <p class="download-desc">
+              Standalone Inno Setup 6 installer compiled cleanly for 64-bit Windows. Includes the desktop application, native messaging host, and browser extension packages.
+            </p>
+
+            <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe" class="installer-card" target="_blank" rel="noopener noreferrer" data-release-download>
+              <div class="installer-meta">
+                <span class="installer-name mono" data-release-filename>VortexDownloader_v1.0.9_Setup.exe</span>
+                <span class="installer-detail" data-release-size>Windows 10 / 11 (64-bit) &middot; Inno Setup &middot; 160.4 MB</span>
+              </div>
+              <span class="btn btn-primary btn-sm">Download</span>
+            </a>
+
+            <div class="release-checksum-row">
+              <span>SHA-256 (<span data-release-version>v1.0.9</span>):</span>
+              <code class="mono" data-release-sha>BA3CF825DBF2E66F1FD5C3C01DBB15AF24ABE9807CD529751C3DFC1254300B1B</code>
+            </div>
+
+            <div class="download-links-row">
+              <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/latest" target="_blank" rel="noopener noreferrer" data-release-url>Release notes on GitHub &rarr;</a>
+              <a href="https://vortexdm.shop/claim">View / claim a purchased license &rarr;</a>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How do I activate my Vortex License key after paying on Razorpay?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>After completing your ₹299 (1-Month), ₹599 (3-Month), or ₹1,299 (Lifetime) payment via Razorpay, your digital license key is displayed and emailed to you. In Vortex Download Manager, click <strong>Trial / License</strong> or open <strong>Settings → License &amp; Activation</strong>, enter your name and key, and click <strong>Activate License</strong>.</p>
-          </div>
-        </div>
+          <div class="extensions-panel">
+            <h3 class="panel-heading">Browser Extensions (Manifest V3)</h3>
+            <p class="panel-sub">Install directly from your browser's official add-on store or from the GitHub release package.</p>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How do I activate a Giveaway of the Day (GOTD) 1-Year Promotional key?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Copy the promotional key provided during the giveaway campaign. Open Vortex Download Manager, navigate to <strong>Settings → License</strong> or click <strong>Activate Giveaway Key</strong> in the Help menu, paste the key, and click <strong>Activate</strong>. The app will confirm your 365 days of full premium validity.</p>
-          </div>
-        </div>
+            <div class="ext-list">
+              <a href="https://microsoftedge.microsoft.com/addons/detail/vortex-download-integrati/kfllnhgglehalfpfkgfdnclaffhalnnp" class="ext-row" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Microsoft Edge Add-ons</strong>
+                  <span>Official store listing &middot; 1-click install</span>
+                </div>
+                <span class="ext-action">Edge Store &rarr;</span>
+              </a>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How does browser integration work with Chrome, Edge, and Firefox?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Vortex includes a Manifest V3 browser extension and a registered Native Messaging host (<code style="color: #38bdf8;">com.vortex.vdm</code>). When you click a download in your browser, the extension intercepts the URL, session cookies, and headers, passing them directly to the Vortex core engine for accelerated segmented download.</p>
-          </div>
-        </div>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/vortex-download-integration/" class="ext-row" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Mozilla Firefox Add-ons (AMO)</strong>
+                  <span>Signed Firefox extension &middot; 1-click install</span>
+                </div>
+                <span class="ext-action">Mozilla Store &rarr;</span>
+              </a>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>What happens after the 30-day evaluation trial expires?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>During the 30-day free trial, you enjoy 100% of the software's capabilities with zero restrictions. Once the trial ends, you can activate a 1-Month (₹299 INR), 3-Month (₹599 INR), Lifetime (₹1,299 INR), or giveaway license key to continue downloading.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How do I get help or report an issue?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Our official developer support email is <strong style="color: #38bdf8;">VDM.BREADBOARD@proton.me</strong>. You can reach out anytime for license recovery, integration troubleshooting, or feature requests.</p>
+              <a href="https://github.com/BreadBoard-Dev/vortex-releases/releases/latest" class="ext-row" target="_blank" rel="noopener noreferrer" data-release-url>
+                <div>
+                  <strong>Google Chrome &amp; Brave</strong>
+                  <span>Bundled in installer + Manifest V3 package</span>
+                </div>
+                <span class="ext-action">Release Assets &rarr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Documentation</p>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How does dynamic socket work-stealing speed up downloads?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Ordinary multi-part downloaders divide a file once at the start; if one socket stalls near the end, every finished thread sits idle. Vortex continuously monitors active sockets—whenever a thread completes its range, it splits the largest unfinished segment at its midpoint in real time so all active connections work until the last byte.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How do I receive and activate my license after paying on Razorpay?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Immediately after checkout on Razorpay, your unique digital key is emailed from <code class="inline-code">licenses@vortexdm.shop</code> and can also be viewed anytime at <a href="https://vortexdm.shop/claim">vortexdm.shop/claim</a> using your Payment ID. In Vortex, open <strong>Trial / License</strong> (or <strong>Settings &rarr; License &amp; Activation</strong>), enter your <strong>purchase email address</strong> and product key, and click <strong>Activate License</strong>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can I use one key on multiple PCs or reinstall Windows on my PC?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Each paid license is a <strong>1 User / 1 PC</strong> digital license linked to your checkout email and hardware Machine ID during first activation (requires internet once during activation; works offline afterward). Reinstalling Windows or Vortex on the <strong>same PC</strong> re-activates automatically. If you replace your PC, email <a href="mailto:VDM.BREADBOARD@proton.me">VDM.BREADBOARD@proton.me</a> for a transfer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How do Giveaway of the Day (GOTD) 1-Year promotional keys work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Promotional 1-year giveaway editions activate automatically via GOTD's silent registry wrapper or by entering the giveaway username and key under <strong>Settings &rarr; License &amp; Activation</strong>. Your giveaway license unlocks full Pro capabilities for 365 days.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How does browser download interception work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>The Vortex extension communicates with the local <code class="inline-code">com.vortex.vdm</code> Native Messaging host installed alongside Vortex. When you trigger a download in Chrome, Edge, Brave, or Firefox, the extension forwards the target URL, cookies, and headers so authenticated downloads resume seamlessly inside Vortex.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Who do I contact for support or license recovery?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Reach the developer directly at <a href="mailto:VDM.BREADBOARD@proton.me">VDM.BREADBOARD@proton.me</a> (or reply directly to your license email from <code class="inline-code">licenses@vortexdm.shop</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand-logo">
-            <div class="logo-icon">⚡</div>
-            <span class="brand-text">Vortex DM</span>
-          </div>
-          <p>
-            Vortex Download Manager is a high-performance download accelerator engineered for maximum socket saturation and reliable resumption.
-          </p>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="13 7 8.5 13 12 13 11 17 15.5 11 12 11 13 7" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="brand-name">vortex</span>
         </div>
+        <p class="footer-copy">Built by Breadboard for fast, predictable downloads on Windows 10 &amp; 11.</p>
+      </div>
 
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#gallery">Snapshots</a></li>
+      <div class="footer-cols">
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Architecture</a></li>
+            <li><a href="#interface">Interface</a></li>
             <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#download">Downloads</a></li>
+            <li><a href="#download">Download</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
+        <div>
           <h4>Licensing</h4>
-          <ul class="footer-links">
-            <li><a href="#pricing">Plans &amp; Pricing (From ₹299)</a></li>
-            <li><a href="#pricing">30-Day Evaluation</a></li>
-            <li><a href="#pricing">Giveaway Promotions</a></li>
+          <ul>
+            <li><a href="https://vortexdm.shop/claim">Claim / View Key</a></li>
+            <li><a href="#pricing">Plans (₹299 – ₹1,299)</a></li>
             <li><a href="#faq">Activation Guide</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h4>Support & Contact</h4>
-          <ul class="footer-links">
+        <div>
+          <h4>Developer</h4>
+          <ul>
             <li><a href="mailto:VDM.BREADBOARD@proton.me">VDM.BREADBOARD@proton.me</a></li>
-            <li><a href="https://github.com/BreadBoard-Dev/vortex-releases" target="_blank" rel="noopener noreferrer" data-release-url>Releases Repository</a></li>
+            <li><a href="https://github.com/BreadBoard-Dev/vortex-releases" target="_blank" rel="noopener noreferrer" data-release-url>GitHub Releases</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
       </div>
+    </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 BreadBoard. All rights reserved. Vortex Download Manager (VDM).</span>
-        <span>Version <span data-release-num>1.0.9</span> • Fast, Segmented, Reliable</span>
-      </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Breadboard. Vortex Download Manager (VDM).</span>
+      <span class="mono">Release <span data-release-version>v1.0.9</span></span>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal">
-    <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
-      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image">&#10094;</button>
-      <img src="" alt="" class="lightbox-img" id="lightboxImg">
-      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image">&#10095;</button>
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lb-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lightboxPrev" aria-label="Previous">&#10094;</button>
+    <div class="lb-stage">
+      <img src="" alt="" id="lightboxImg">
+      <div class="lb-caption" id="lightboxCaption"></div>
     </div>
+    <button type="button" class="lb-nav lb-next" id="lightboxNext" aria-label="Next">&#10095;</button>
   </div>
 
   <script src="script.js?v=1.0.9"></script>
