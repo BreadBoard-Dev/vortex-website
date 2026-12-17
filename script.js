@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   const FALLBACK_RELEASE = {
-    version: '1.0.9',
-    tag: 'v1.0.9',
-    publishedAt: 'Dec 14, 2026',
-    downloadUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.9/VortexDownloader_v1.0.9_Setup.exe',
-    fileName: 'VortexDownloader_v1.0.9_Setup.exe',
-    fileSizeMb: '160.4 MB',
+    version: '1.0.10',
+    tag: 'v1.0.10',
+    publishedAt: 'Dec 17, 2026',
+    downloadUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/download/v1.0.10/VortexDownloader_v1.0.10_Setup.exe',
+    fileName: 'VortexDownloader_v1.0.10_Setup.exe',
+    fileSizeMb: '160.5 MB',
     releaseUrl: 'https://github.com/BreadBoard-Dev/vortex-releases/releases/latest'
   };
 
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     } catch (_) {
-      // Keep verified v1.0.9 fallback values silently when offline or rate-limited
+      // Keep verified v1.0.10 fallback values silently when offline or rate-limited
     }
 
     document.querySelectorAll('[data-release-version]').forEach((el) => {
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Curated v1.0.9 Desktop UI Screenshots (8 accurate screens)
+  // Curated v1.0.10 Desktop UI Screenshots (8 accurate screens)
   const galleryItems = [
     {
       src: 'snapshots/01_vortex_main_dashboard.png',
